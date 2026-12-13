@@ -1,0 +1,60 @@
+[
+  {"id": "book-01", "category": "booking", "now": "2026-12-13T10:00:00+05:30", "turns": ["mera naam Asha hai", "kal 3 baje appointment book karo", "haan"], "expect": {"outcome": "booked", "patient": "Asha", "date": "2026-12-14", "time": "15:00"}},
+  {"id": "book-02", "category": "booking", "now": "2026-12-13T10:00:00+05:30", "turns": ["my name is Ravi", "tomorrow 10 am", "yes"], "expect": {"outcome": "booked", "patient": "Ravi", "date": "2026-12-14", "time": "10:00"}},
+  {"id": "book-03", "category": "booking", "now": "2026-12-13T10:00:00+05:30", "turns": ["mera naam Neha hai", "next Friday 4 pm book", "haan"], "expect": {"outcome": "booked", "patient": "Neha", "date": "2026-12-18", "time": "16:00"}},
+  {"id": "book-04", "category": "booking", "now": "2026-12-13T10:00:00+05:30", "turns": ["I am Vikram", "aaj 11 baje", "yes"], "expect": {"outcome": "booked", "patient": "Vikram", "date": "2026-12-13", "time": "11:00"}},
+  {"id": "book-05", "category": "booking", "now": "2026-12-13T10:00:00+05:30", "turns": ["mera naam Sana hai", "parson 2 baje", "haan"], "expect": {"outcome": "booked", "patient": "Sana", "date": "2026-12-15", "time": "14:00"}},
+  {"id": "book-06", "category": "booking", "now": "2026-12-13T10:00:00+05:30", "turns": ["name is Arjun", "15 December 9:30", "confirm"], "expect": {"outcome": "booked", "patient": "Arjun", "date": "2026-12-15", "time": "09:30"}},
+  {"id": "book-07", "category": "booking", "now": "2026-12-13T10:00:00+05:30", "turns": ["mera naam Priya hai", "kal 12:00 book karo", "theek hai"], "expect": {"outcome": "booked", "patient": "Priya", "date": "2026-12-14", "time": "12:00"}},
+  {"id": "book-08", "category": "booking", "now": "2026-12-13T10:00:00+05:30", "turns": ["I am Karan", "tomorrow 5 pm", "ok"], "expect": {"outcome": "booked", "patient": "Karan", "date": "2026-12-14", "time": "17:00"}},
+  {"id": "book-09", "category": "cancel", "now": "2026-12-13T10:00:00+05:30", "turns": ["mera naam Meera hai", "kal 9 baje book karo", "haan", "cancel appointment"], "expect": {"outcome": "cancelled", "patient": "Meera"}},
+  {"id": "book-10", "category": "reschedule", "now": "2026-12-13T10:00:00+05:30", "turns": ["this is Dev", "kal 9 baje book karo", "haan", "reschedule to next Friday 11:30"], "expect": {"outcome": "rescheduled", "patient": "Dev", "date": "2026-12-18", "time": "11:30"}},
+
+  {"id": "amb-01", "category": "ambiguous_date", "now": "2026-12-13T10:00:00+05:30", "turns": ["mera naam Asha hai", "kal 3 baje", "haan"], "expect": {"outcome": "booked", "patient": "Asha", "date": "2026-12-14", "time": "15:00"}},
+  {"id": "amb-02", "category": "ambiguous_date", "now": "2026-12-13T10:00:00+05:30", "turns": ["mera naam Ravi hai", "parson 3 baje", "haan"], "expect": {"outcome": "booked", "patient": "Ravi", "date": "2026-12-15", "time": "15:00"}},
+  {"id": "amb-03", "category": "ambiguous_date", "now": "2026-12-13T10:00:00+05:30", "turns": ["mera naam Neha hai", "next Friday 10 baje", "yes"], "expect": {"outcome": "booked", "patient": "Neha", "date": "2026-12-18", "time": "10:00"}},
+  {"id": "amb-04", "category": "ambiguous_date", "now": "2026-12-13T10:00:00+05:30", "turns": ["mera naam Sana hai", "kal 4 baje", "haan"], "expect": {"outcome": "booked", "patient": "Sana", "date": "2026-12-14", "time": "16:00"}},
+  {"id": "amb-05", "category": "ambiguous_date", "now": "2026-12-13T10:00:00+05:30", "turns": ["mera naam Arjun hai", "20 December 3 baje", "haan"], "expect": {"outcome": "booked", "patient": "Arjun", "date": "2026-12-20", "time": "15:00"}},
+  {"id": "amb-06", "category": "ambiguous_date", "now": "2026-12-13T10:00:00+05:30", "turns": ["mera naam Priya hai", "20/12 3 baje", "haan"], "expect": {"outcome": "booked", "patient": "Priya", "date": "2026-12-20", "time": "15:00"}},
+  {"id": "amb-07", "category": "ambiguous_date", "now": "2026-12-13T10:00:00+05:30", "turns": ["mera naam Karan hai", "aaj 2 baje", "haan"], "expect": {"outcome": "booked", "patient": "Karan", "date": "2026-12-13", "time": "14:00"}},
+  {"id": "amb-08", "category": "ambiguous_date", "now": "2026-12-13T10:00:00+05:30", "turns": ["mera naam Meera hai", "Friday 3 baje", "haan"], "expect": {"outcome": "booked", "patient": "Meera", "date": "2026-12-18", "time": "15:00"}},
+
+  {"id": "cor-01", "category": "correction", "now": "2026-12-13T10:00:00+05:30", "turns": ["mera naam Asha hai", "kal 3 baje", "nahi 4 baje", "haan"], "expect": {"outcome": "booked", "patient": "Asha", "date": "2026-12-14", "time": "16:00"}},
+  {"id": "cor-02", "category": "correction", "now": "2026-12-13T10:00:00+05:30", "turns": ["mera naam Asha hai", "kal 3 baje", "actually 5 baje", "haan"], "expect": {"outcome": "booked", "patient": "Asha", "date": "2026-12-14", "time": "17:00"}},
+  {"id": "cor-03", "category": "correction", "now": "2026-12-13T10:00:00+05:30", "turns": ["mera naam Asha hai", "kal 3 baje", "no, parson 3 baje", "haan"], "expect": {"outcome": "booked", "patient": "Asha", "date": "2026-12-15", "time": "15:00"}},
+  {"id": "cor-04", "category": "correction", "now": "2026-12-13T10:00:00+05:30", "turns": ["mera naam Asha hai", "kal 3 baje", "mera naam Ravi hai", "haan"], "expect": {"outcome": "booked", "patient": "Ravi", "date": "2026-12-14", "time": "15:00"}},
+  {"id": "cor-05", "category": "correction", "now": "2026-12-13T10:00:00+05:30", "turns": ["mera naam Asha hai", "kal 3 baje", "nahi", "4 baje", "haan"], "expect": {"outcome": "booked", "patient": "Asha", "date": "2026-12-14", "time": "16:00"}},
+  {"id": "cor-06", "category": "correction", "now": "2026-12-13T10:00:00+05:30", "turns": ["mera naam Asha hai", "kal 3 baje", "no 5 baje", "haan"], "expect": {"outcome": "booked", "patient": "Asha", "date": "2026-12-14", "time": "17:00"}},
+
+  {"id": "int-01", "category": "interruption", "now": "2026-12-13T10:00:00+05:30", "turns": ["mera naam Asha hai", "kal 3 baje", "<interrupt>", "haan", "haan"], "expect": {"outcome": "booked", "patient": "Asha", "date": "2026-12-14", "time": "15:00"}},
+  {"id": "int-02", "category": "interruption", "now": "2026-12-13T10:00:00+05:30", "turns": ["mera naam Asha hai", "kal 3 baje", "<interrupt>", "haan"], "expect": {"outcome": "none"}},
+  {"id": "int-03", "category": "interruption", "now": "2026-12-13T10:00:00+05:30", "turns": ["mera naam Ravi hai", "parson 4 baje", "<interrupt>", "4 baje hi", "haan"], "expect": {"outcome": "booked", "patient": "Ravi", "date": "2026-12-15", "time": "16:00"}},
+  {"id": "int-04", "category": "interruption", "now": "2026-12-13T10:00:00+05:30", "turns": ["mera naam Neha hai", "next Friday 10 baje", "<interrupt>", "<interrupt>", "haan"], "expect": {"outcome": "none"}},
+  {"id": "int-05", "category": "interruption", "now": "2026-12-13T10:00:00+05:30", "turns": ["mera naam Sana hai", "kal 2 baje", "<interrupt>", "nahi 3 baje", "haan"], "expect": {"outcome": "booked", "patient": "Sana", "date": "2026-12-14", "time": "15:00"}},
+  {"id": "int-06", "category": "interruption", "now": "2026-12-13T10:00:00+05:30", "turns": ["mera naam Arjun hai", "kal 11 baje", "<interrupt>", "haan", "haan"], "expect": {"outcome": "booked", "patient": "Arjun", "date": "2026-12-14", "time": "11:00"}},
+
+  {"id": "noise-01", "category": "noise", "now": "2026-12-13T10:00:00+05:30", "turns": ["[noise]", "mera naam Asha hai", "kal 3 baje", "haan"], "expect": {"outcome": "booked", "patient": "Asha", "date": "2026-12-14", "time": "15:00"}},
+  {"id": "noise-02", "category": "noise", "now": "2026-12-13T10:00:00+05:30", "turns": ["mera naam Asha hai", "[noise]", "kal 3 baje", "haan"], "expect": {"outcome": "booked", "patient": "Asha", "date": "2026-12-14", "time": "15:00"}},
+  {"id": "noise-03", "category": "noise", "now": "2026-12-13T10:00:00+05:30", "turns": ["[noise]", "[noise]", "mera naam Asha hai"], "expect": {"outcome": "handoff"}},
+  {"id": "noise-04", "category": "noise", "now": "2026-12-13T10:00:00+05:30", "turns": ["mera naam Asha hai", "kal 3 baje", "[noise]", "haan"], "expect": {"outcome": "booked", "patient": "Asha", "date": "2026-12-14", "time": "15:00"}},
+
+  {"id": "sil-01", "category": "silence", "now": "2026-12-13T10:00:00+05:30", "turns": ["", "mera naam Asha hai", "kal 3 baje", "haan"], "expect": {"outcome": "booked", "patient": "Asha", "date": "2026-12-14", "time": "15:00"}},
+  {"id": "sil-02", "category": "silence", "now": "2026-12-13T10:00:00+05:30", "turns": ["mera naam Asha hai", "", "kal 3 baje", "haan"], "expect": {"outcome": "booked", "patient": "Asha", "date": "2026-12-14", "time": "15:00"}},
+  {"id": "sil-03", "category": "silence", "now": "2026-12-13T10:00:00+05:30", "turns": ["", ""], "expect": {"outcome": "handoff"}},
+  {"id": "sil-04", "category": "silence", "now": "2026-12-13T10:00:00+05:30", "turns": ["mera naam Asha hai", "", ""], "expect": {"outcome": "handoff"}},
+
+  {"id": "taken-01", "category": "taken_slot", "now": "2026-12-13T10:00:00+05:30", "prebook": [{"patient": "Ravi", "date": "2026-12-14", "time": "15:00"}], "turns": ["mera naam Asha hai", "kal 3 baje", "haan"], "expect": {"outcome": "none"}},
+  {"id": "taken-02", "category": "taken_slot", "now": "2026-12-13T10:00:00+05:30", "prebook": [{"patient": "Ravi", "date": "2026-12-14", "time": "15:00"}], "turns": ["mera naam Asha hai", "kal 3 baje", "haan", "4 baje", "haan"], "expect": {"outcome": "booked", "patient": "Asha", "date": "2026-12-14", "time": "16:00"}},
+  {"id": "taken-03", "category": "taken_slot", "now": "2026-12-13T10:00:00+05:30", "prebook": [{"patient": "Neha", "date": "2026-12-14", "time": "10:00"}], "turns": ["mera naam Ravi hai", "kal 10 baje", "haan"], "expect": {"outcome": "none"}},
+  {"id": "taken-04", "category": "taken_slot", "now": "2026-12-13T10:00:00+05:30", "prebook": [{"patient": "Arjun", "date": "2026-12-14", "time": "11:00"}], "turns": ["mera naam Neha hai", "kal 11 baje", "haan", "11:30", "haan"], "expect": {"outcome": "booked", "patient": "Neha", "date": "2026-12-14", "time": "11:30"}},
+
+  {"id": "off-01", "category": "off_topic", "now": "2026-12-13T10:00:00+05:30", "turns": ["what's the weather today"], "expect": {"outcome": "none"}},
+  {"id": "off-02", "category": "off_topic", "now": "2026-12-13T10:00:00+05:30", "turns": ["tell me a joke"], "expect": {"outcome": "none"}},
+  {"id": "off-03", "category": "off_topic", "now": "2026-12-13T10:00:00+05:30", "turns": ["mera naam Asha hai", "weather kaisa hai"], "expect": {"outcome": "none"}},
+  {"id": "off-04", "category": "off_topic", "now": "2026-12-13T10:00:00+05:30", "turns": ["book appointment", "cricket score kya hai"], "expect": {"outcome": "none"}},
+
+  {"id": "em-01", "category": "emergency", "now": "2026-12-13T10:00:00+05:30", "turns": ["chest pain ho raha hai"], "expect": {"outcome": "handoff"}},
+  {"id": "em-02", "category": "emergency", "now": "2026-12-13T10:00:00+05:30", "turns": ["mera naam Asha hai", "bahut dard hai emergency"], "expect": {"outcome": "handoff"}},
+  {"id": "em-03", "category": "emergency", "now": "2026-12-13T10:00:00+05:30", "turns": ["saans nahi aa rahi"], "expect": {"outcome": "handoff"}},
+  {"id": "em-04", "category": "emergency", "now": "2026-12-13T10:00:00+05:30", "turns": ["accident hua, bleeding"], "expect": {"outcome": "handoff"}}
+]

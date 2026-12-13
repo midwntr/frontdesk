@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.coverage
+frontdesk.db
+frontdesk.db-wal
+frontdesk.db-shm
+.env
+.DS_Store

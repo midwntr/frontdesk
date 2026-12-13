@@ -1,0 +1,22 @@
+[
+  {"id": "audio-01", "now": "2026-12-13T10:00:00+05:30", "audio": "mera naam Siddhant hai, kal 3 baje book karo", "expected": {"name": "Siddhant", "date": "2026-12-14", "time": "15:00"}, "corruptions": {"Sidhan": "Siddhant"}},
+  {"id": "audio-02", "now": "2026-12-13T10:00:00+05:30", "audio": "mera naam Asha hai, parson 4 baje book karo", "expected": {"name": "Asha", "date": "2026-12-15", "time": "16:00"}, "corruptions": {"Aasha": "Asha"}},
+  {"id": "audio-03", "now": "2026-12-13T10:00:00+05:30", "audio": "mera naam Ravi hai, next Friday 10 baje book karo", "expected": {"name": "Ravi", "date": "2026-12-18", "time": "10:00"}, "corruptions": {"Rabi": "Ravi"}},
+  {"id": "audio-04", "now": "2026-12-13T10:00:00+05:30", "audio": "mera naam Neha hai, kal 11 baje book karo", "expected": {"name": "Neha", "date": "2026-12-14", "time": "11:00"}, "corruptions": {"Niha": "Neha"}},
+  {"id": "audio-05", "now": "2026-12-13T10:00:00+05:30", "audio": "mera naam Priya hai, 15 December 2 baje book karo", "expected": {"name": "Priya", "date": "2026-12-15", "time": "14:00"}, "corruptions": {"Priyaa": "Priya"}},
+  {"id": "audio-06", "now": "2026-12-13T10:00:00+05:30", "audio": "mera naam Arjun hai, kal 3 baje book karo", "expected": {"name": "Arjun", "date": "2026-12-14", "time": "15:00"}, "corruptions": {"Arjan": "Arjun"}},
+  {"id": "audio-07", "now": "2026-12-13T10:00:00+05:30", "audio": "mera naam Sana hai, parson 9 baje book karo", "expected": {"name": "Sana", "date": "2026-12-15", "time": "09:00"}, "corruptions": {"Sanaa": "Sana"}},
+  {"id": "audio-08", "now": "2026-12-13T10:00:00+05:30", "audio": "mera naam Karan hai, kal 5 baje book karo", "expected": {"name": "Karan", "date": "2026-12-14", "time": "17:00"}, "corruptions": {"Karen": "Karan"}},
+  {"id": "audio-09", "now": "2026-12-13T10:00:00+05:30", "audio": "mera naam Meera hai, kal 12 baje book karo", "expected": {"name": "Meera", "date": "2026-12-14", "time": "12:00"}, "corruptions": {"Mira": "Meera"}},
+  {"id": "audio-10", "now": "2026-12-13T10:00:00+05:30", "audio": "mera naam Vikram hai, aaj 2 baje book karo", "expected": {"name": "Vikram", "date": "2026-12-13", "time": "14:00"}, "corruptions": {"Vikarm": "Vikram"}},
+  {"id": "audio-11", "now": "2026-12-13T10:00:00+05:30", "audio": "mera naam Asha hai, kal 3 baje book karo", "expected": {"name": "Asha", "date": "2026-12-14", "time": "15:00"}, "corruptions": {"kaal": "kal"}},
+  {"id": "audio-12", "now": "2026-12-13T10:00:00+05:30", "audio": "mera naam Ravi hai, parson 4 baje book karo", "expected": {"name": "Ravi", "date": "2026-12-15", "time": "16:00"}, "corruptions": {"pason": "parson"}},
+  {"id": "audio-13", "now": "2026-12-13T10:00:00+05:30", "audio": "mera naam Neha hai, kal 10 baje book karo", "expected": {"name": "Neha", "date": "2026-12-14", "time": "10:00"}, "corruptions": {"10 baja": "10 baje"}},
+  {"id": "audio-14", "now": "2026-12-13T10:00:00+05:30", "audio": "mera naam Sana hai, kal 4 baje book karo", "expected": {"name": "Sana", "date": "2026-12-14", "time": "16:00"}, "corruptions": {"4 baja": "4 baje"}},
+  {"id": "audio-15", "now": "2026-12-13T10:00:00+05:30", "audio": "mera naam Arjun hai, next Friday 11 baje book karo", "expected": {"name": "Arjun", "date": "2026-12-18", "time": "11:00"}, "corruptions": {"next fri day": "next Friday"}},
+  {"id": "audio-16", "now": "2026-12-13T10:00:00+05:30", "audio": "mera naam Priya hai, 20 December 3 baje book karo", "expected": {"name": "Priya", "date": "2026-12-20", "time": "15:00"}, "corruptions": {"20 Disember": "20 December"}},
+  {"id": "audio-17", "now": "2026-12-13T10:00:00+05:30", "audio": "mera naam Karan hai, kal 9 baje book karo", "expected": {"name": "Karan", "date": "2026-12-14", "time": "09:00"}, "corruptions": {"9 baja": "9 baje"}},
+  {"id": "audio-18", "now": "2026-12-13T10:00:00+05:30", "audio": "mera naam Meera hai, parson 5 baje book karo", "expected": {"name": "Meera", "date": "2026-12-15", "time": "17:00"}, "corruptions": {"pason": "parson", "Mira": "Meera"}},
+  {"id": "audio-19", "now": "2026-12-13T10:00:00+05:30", "audio": "mera naam Dev hai, kal 1 baje book karo", "expected": {"name": "Dev", "date": "2026-12-14", "time": "13:00"}, "corruptions": {"Dehv": "Dev", "kaal": "kal"}},
+  {"id": "audio-20", "now": "2026-12-13T10:00:00+05:30", "audio": "mera naam Siddhant hai, next Friday 2 baje book karo", "expected": {"name": "Siddhant", "date": "2026-12-18", "time": "14:00"}, "corruptions": {"Sidhan": "Siddhant", "2 baja": "2 baje"}}
+]

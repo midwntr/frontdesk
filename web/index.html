@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FrontDesk - clinic booking</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; }
+    #log { border: 1px solid #ccc; border-radius: 8px; height: 380px; overflow-y: auto; padding: 1rem; background: #fafafa; }
+    .caller { color: #0a5; margin: 0.5rem 0; }
+    .agent { color: #024; margin: 0.5rem 0; }
+    .meta { color: #888; font-size: 0.75rem; }
+    #controls { display: flex; gap: 0.5rem; margin-top: 0.75rem; }
+    #text { flex: 1; padding: 0.6rem; }
+    button { padding: 0.6rem 0.9rem; }
+  </style>
+</head>
+<body>
+  <h1>FrontDesk</h1>
+  <p class="meta">Hindi-English clinic booking demo. Voice uses your browser's speech recognition and synthesis; the booking logic runs on the server.</p>
+  <div id="log"></div>
+  <div id="controls">
+    <input id="text" placeholder="Say: mera naam Asha hai, kal 3 baje appointment book karo" autocomplete="off">
+    <button id="send">Send</button>
+    <button id="talk">Talk</button>
+    <button id="stop">Interrupt</button>
+  </div>
+  <script>
+    const log = document.getElementById('log');
+    const input = document.getElementById('text');
+    let sessionId = null;
+    const recognition = ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window)
+      ? new (window.SpeechRecognition || window.webkitSpeechRecognition)() : null;
+    if (recognition) { recognition.lang = 'hi-IN'; recognition.interimResults = false; }
+
+    function add(role, text, meta) {
+      const div = document.createElement('div');
+      div.className = role;
+      div.textContent = (role === 'caller' ? 'Caller: ' : 'Agent: ') + text;
+      log.appendChild(div);
+      if (meta) {
+        const m = document.createElement('div');
+        m.className = 'meta';
+        m.textContent = meta;
+        log.appendChild(m);
+      }
+      log.scrollTop = log.scrollHeight;
+    }
+
+    function speak(text) {
+      if (!('speechSynthesis' in window)) return;
+      speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'hi-IN';
+      speechSynthesis.speak(utterance);
+    }
+
+    async function ensureSession() {
+      if (sessionId) return;
+      const response = await fetch('/sessions', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });
+      sessionId = (await response.json()).session_id;
+    }
+
+    async function send(text) {
+      if (!text.trim()) return;
+      await ensureSession();
+      add('caller', text);
+      const response = await fetch(`/sessions/${sessionId}/turn`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text })
+      });
+      const data = await response.json();
+      add('agent', data.reply, `state=${data.state}${data.tool ? ' tool=' + data.tool : ''}`);
+      speak(data.reply);
+      input.value = '';
+    }
+
+    document.getElementById('send').onclick = () => send(input.value);
+    input.addEventListener('keydown', (event) => { if (event.key === 'Enter') send(input.value); });
+    document.getElementById('stop').onclick = async () => {
+      if (sessionId) await fetch(`/sessions/${sessionId}/interrupt`, { method: 'POST' });
+      if ('speechSynthesis' in window) speechSynthesis.cancel();
+      if (recognition) recognition.abort();
+      add('agent', '[interrupted]');
+    };
+    document.getElementById('talk').onclick = () => {
+      if (!recognition) { add('agent', 'Speech recognition is not available in this browser.'); return; }
+      recognition.start();
+    };
+    if (recognition) {
+      recognition.onresult = (event) => send(event.results[0][0].transcript);
+    }
+  </script>
+</body>
+</html>
